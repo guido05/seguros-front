@@ -1,0 +1,252 @@
+:host {
+  display: block;
+}
+
+.horizontal-layout {
+  --topbar-height: 76px;
+  --topbar-bg: #111827;
+  --topbar-bg-secondary: #1f2937;
+  --topbar-text: #f9fafb;
+  --topbar-muted: #9ca3af;
+  --content-bg: #f5f7fb;
+  --border-color: #e5e7eb;
+  --primary-gradient: linear-gradient(135deg, #0d6efd, #6f42c1);
+
+  min-height: 100vh;
+  background: var(--content-bg);
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1090;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: linear-gradient(90deg, var(--topbar-bg) 0%, var(--topbar-bg-secondary) 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.topbar-inner {
+  height: var(--topbar-height);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.brand-text p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--topbar-muted);
+  white-space: nowrap;
+}
+
+.horizontal-nav {
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #d1d5db;
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.menu-link i {
+  font-size: 1rem;
+}
+
+.menu-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.menu-link.active {
+  background: var(--primary-gradient);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(13, 110, 253, 0.22);
+}
+
+.menu-group {
+  position: relative;
+}
+
+.menu-toggle {
+  cursor: pointer;
+  font: inherit;
+  outline: none;
+}
+
+.submenu-arrow {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 220px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  z-index: 1200;
+}
+
+.dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: #374151;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+
+.dropdown-link i {
+  font-size: 0.92rem;
+  min-width: 18px;
+  color: #6b7280;
+}
+
+.dropdown-link:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.dropdown-link.active {
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 1rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-left: 0.75rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.submenu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: #cbd5e1;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+
+.submenu-link i {
+  font-size: 0.9rem;
+  min-width: 18px;
+}
+
+.submenu-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.submenu-link.active {
+  background: rgba(13, 110, 253, 0.16);
+  color: #fff;
+}
+
+.content {
+  padding: 2rem 1.75rem;
+}
+
+.content-inner {
+  min-height: calc(100vh - var(--topbar-height) - 3rem);
+}
+
+@media (max-width: 991.98px) {
+  .horizontal-layout.mobile-menu-open .mobile-nav {
+    display: flex;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+
+  .topbar-inner {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .brand-text p {
+    display: none;
+  }
+
+  .topbar-inner {
+    height: 70px;
+  }
+
+  .content-inner {
+    min-height: calc(100vh - 70px - 2rem);
+  }
+}

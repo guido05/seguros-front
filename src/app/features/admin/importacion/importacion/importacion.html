@@ -1,0 +1,13 @@
+<p-toast></p-toast>
+
+<p-card header="Importación de Datos">
+  <div class="import-container">
+    <p-button 
+      label="Importar Marcas y Modelos" 
+      icon="pi pi-upload" 
+      styleClass="import-btn"
+      [loading]="cargando"
+      (onClick)="cargarMarcasModelos()" 
+    />
+  </div>
+</p-card>

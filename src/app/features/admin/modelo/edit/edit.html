@@ -1,0 +1,22 @@
+<form [formGroup]="form" class="flex flex-column gap-3">
+  <div class="flex flex-column gap-2">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" formControlName="nombre" type="text" placeholder="Ej: Corolla" pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="marcaId">Marca</label>
+    @if (marcas().length > 0) {
+      <p-select
+        [options]="marcas()"
+        formControlName="marcaId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        placeholder="Seleccione una marca"
+      ></p-select>
+    } @else {
+      <p>No hay marcas registradas</p>
+    }
+  </div>
+</form>

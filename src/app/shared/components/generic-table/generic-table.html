@@ -1,0 +1,109 @@
+<div class="card p-4 shadow-sm border-0 bg-light-subtle rounded-3">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+    <div>
+      <h5 class="mb-1 text-primary fw-semibold">Registros</h5>
+      <p class="text-muted small mb-0">Total: {{ data().length }} elementos encontrados</p>
+    </div>
+
+    <div class="d-flex align-items-center">
+      <p-iconfield class="w-100">
+        <p-inputicon class="pi pi-search"></p-inputicon>
+        <input
+          pInputText
+          type="text"
+          (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          placeholder="Buscar..."
+          class="form-control form-control-sm border-secondary-subtle py-2 ps-5 pr-3 rounded-2 w-100 w-sm-auto"
+          style="min-width: 250px;" />
+      </p-iconfield>
+    </div>
+  </div>
+
+  <p-table
+    #dt
+    [value]="data()"
+    [columns]="columns()"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[5, 10, 20, 50]"
+    [globalFilterFields]="getFields()"
+    [responsiveLayout]="'scroll'"
+    [rowHover]="true"
+    styleClass="p-datatable-striped"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros">
+
+    <ng-template pTemplate="header" let-cols>
+      <tr>
+        @for (col of cols; track col.field) {
+          <th [pSortableColumn]="col.field" class="py-3 px-4 text-secondary fw-semibold border-bottom">
+            <div class="d-flex align-items-center gap-1">
+              {{ formatHeader(col) }}
+              <p-sortIcon [field]="col.field"></p-sortIcon>
+            </div>
+          </th>
+        }
+        @if (edit.observed || delete.observed) {
+          <th class="py-3 px-4 text-secondary fw-semibold text-center border-bottom" style="width: 150px;">
+            Acciones
+          </th>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-rowData let-columns="columns">
+      <tr class="align-middle">
+        @for (col of columns; track col.field) {
+          <td class="py-3 px-4 border-bottom text-dark">
+            @if (isBoolean(rowData[col.field])) {
+              <span [class]="rowData[col.field] ? 'badge bg-success-subtle text-success border border-success-subtle' : 'badge bg-danger-subtle text-danger border border-danger-subtle'">
+                {{ rowData[col.field] ? 'Sí' : 'No' }}
+              </span>
+            } @else if (isDate(rowData[col.field])) {
+              {{ rowData[col.field] | date: 'dd/MM/yyyy HH:mm' }}
+            } @else {
+              {{ getNestedValue(rowData, col.field) }}
+            }
+          </td>
+        }
+        @if (edit.observed || delete.observed) {
+          <td class="py-3 px-4 border-bottom text-center">
+            <div class="d-flex justify-content-center gap-2">
+              @if (edit.observed) {
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-pencil"
+                  class="p-button-rounded p-button-text p-button-sm p-button-primary"
+                  title="Editar"
+                  (click)="onEdit(rowData)">
+                </button>
+              }
+              @if (delete.observed) {
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-trash"
+                  class="p-button-rounded p-button-text p-button-sm p-button-danger"
+                  title="Eliminar"
+                  (click)="onDelete(rowData)">
+                </button>
+              }
+            </div>
+          </td>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td [attr.colspan]="columns().length + (edit.observed || delete.observed ? 1 : 0)" class="text-center py-5">
+          <div class="d-flex flex-column align-items-center gap-3">
+            <i class="pi pi-inbox text-muted" style="font-size: 3rem;"></i>
+            <span class="text-muted fw-medium">No se encontraron registros</span>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

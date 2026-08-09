@@ -1,0 +1,196 @@
+<div class="landing">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" (click)="closeMenu()">
+        <div class="brand-shield" role="img" aria-label="Logo Emiliano F.M"></div>
+        <div class="brand-text">
+          <strong>EMILIANO F.M</strong>
+          <small>Productor de Seguros · Mat. 107.659</small>
+        </div>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        (click)="toggleMenu()"
+        aria-label="Abrir menú"
+      >
+        <i class="pi" [class.pi-bars]="!menuOpen()" [class.pi-times]="menuOpen()"></i>
+      </button>
+
+      <nav class="main-nav" [class.open]="menuOpen()">
+        <a href="#inicio" (click)="closeMenu()">Inicio</a>
+        <a href="#cotiza" (click)="closeMenu()">Cotizá Online</a>
+        <a href="#experiencia" (click)="closeMenu()">Experiencia</a>
+        <a href="#productos" (click)="closeMenu()">Productos</a>
+        <a href="#diferencial" (click)="closeMenu()">Diferencial</a>
+        <a href="#companias" (click)="closeMenu()">Compañías</a>
+        <a href="#contacto" (click)="closeMenu()">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="container hero-inner">
+      <h1>Contratá tu seguro<br /><span>con las mejores compañías</span></h1>
+      <p class="hero-sub">
+        Te ayudo a encontrar la cobertura ideal, comparando entre las principales aseguradoras del
+        mercado para conseguir el mejor costo y beneficio.
+      </p>
+      <div class="hero-categorias">
+        @for (c of categorias; track c) {
+          <span class="chip">{{ c }}</span>
+        }
+      </div>
+      <a href="#cotiza" class="btn-cta">Cotizá Online</a>
+    </div>
+  </section>
+
+  <section id="cotiza" class="quote-section">
+    <div class="container quote-inner">
+      <div class="quote-copy">
+        <h2>Solicitá tu cotización</h2>
+        <p>
+          Contame qué necesitás asegurar y en poco tiempo te envío varias propuestas para que
+          elijas la que más se adapte a tus necesidades.
+        </p>
+      </div>
+
+      <form class="quote-form" [formGroup]="form" (ngSubmit)="enviarCotizacion()">
+        @if (quoteSent()) {
+          <div class="quote-success">
+            ¡Gracias! Recibimos tu solicitud, te contactaremos a la brevedad.
+          </div>
+        }
+
+        <div class="field">
+          <label for="nombre">Nombre y apellido</label>
+          <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre" />
+        </div>
+
+        <div class="field">
+          <label for="contactoInput">Teléfono o email</label>
+          <input
+            id="contactoInput"
+            type="text"
+            formControlName="contacto"
+            placeholder="¿Cómo te contactamos?"
+          />
+        </div>
+
+        <div class="field">
+          <label for="tipoSeguro">Tipo de seguro</label>
+          <select id="tipoSeguro" formControlName="tipoSeguro">
+            <option value="" disabled selected>Seleccioná una opción</option>
+            <option value="autos">Autos</option>
+            <option value="combinado-familiar">Combinado Familiar</option>
+            <option value="art">A.R.T.</option>
+            <option value="comercio">Integral de Comercio</option>
+            <option value="consorcios">Integral de Consorcios</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mensaje">Mensaje (opcional)</label>
+          <textarea
+            id="mensaje"
+            formControlName="mensaje"
+            rows="3"
+            placeholder="Contanos más detalles"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-cta">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="experiencia" class="about-section">
+    <div class="container about-inner">
+      <div class="about-photo">
+        <div class="photo-placeholder"><i class="pi pi-user"></i></div>
+      </div>
+      <div class="about-copy">
+        <h2>Experiencia</h2>
+        <p>
+          Como Productor Asesor de Seguros matriculado (Mat. 107.659), acompaño a personas y
+          empresas en la búsqueda de la cobertura que mejor se adapta a sus necesidades.
+        </p>
+        <p>
+          Trabajo con distintas aseguradoras para poder comparar coberturas y costos, y así
+          ofrecer una recomendación honesta y a medida de cada cliente.
+        </p>
+        <p>
+          El objetivo es simple: que te sientas respaldado por alguien que se dedica
+          exclusivamente a esto, con un servicio cercano y personalizado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="productos" class="products-section">
+    <div class="container">
+      <h2 class="section-title">Productos</h2>
+      <div class="products-grid">
+        @for (p of productos; track p.nombre) {
+          <div class="product-card">
+            <i class="pi" [class]="p.icon"></i>
+            <span>{{ p.nombre }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="diferencial" class="diff-section">
+    <div class="container diff-inner">
+      <div class="diff-col">
+        <h3>Nuestro Diferencial</h3>
+        <ul>
+          @for (a of aspectos; track a) {
+            <li>{{ a }}</li>
+          }
+        </ul>
+      </div>
+      <div class="diff-col">
+        <h3>Nuestros Valores</h3>
+        <ul>
+          @for (v of valores; track v) {
+            <li>{{ v }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="companias" class="companies-section">
+    <div class="container">
+      <h2 class="section-title">Compañías</h2>
+      <p class="companies-note">Trabajo con las principales aseguradoras del mercado.</p>
+      <div class="companies-grid">
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <div class="company-slot">Logo</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacto" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>EMILIANO F.M</strong>
+        <p>Productor de Seguros · Mat. 107.659</p>
+      </div>
+
+      <div class="footer-contact">
+        <a href="tel:+5400000000"><i class="pi pi-phone"></i> [Tu teléfono]</a>
+        <a href="mailto:contacto@ejemplo.com"><i class="pi pi-envelope"></i> [tu@email.com]</a>
+      </div>
+
+      <div class="footer-copy">
+        © {{ currentYear }} Emiliano F.M — Productor de Seguros. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+</div>

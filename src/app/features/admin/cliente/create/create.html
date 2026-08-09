@@ -1,0 +1,74 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="flex flex-column gap-3">
+  <div class="flex flex-column gap-2">
+    <label for="nombre">Nombre</label>
+    <input
+      id="nombre"
+      type="text"
+      formControlName="nombre"
+      placeholder="Ej: Juan"
+      pInputText />
+  </div>
+  
+  <div class="flex flex-column gap-2">
+    <label for="apellido">Apellido</label>
+    <input
+      id="apellido"
+      type="text"
+      formControlName="apellido"
+      placeholder="Ej: Pérez"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="documento">Documento</label>
+    <input
+      id="documento"
+      type="text"
+      formControlName="documento"
+      placeholder="Ej: 35123456"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="text"
+      formControlName="email"
+      placeholder="Ej: juan.perez@email.com"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="telefono">Teléfono</label>
+    <input
+      id="telefono"
+      type="text"
+      formControlName="telefono"
+      placeholder="Ej: +54 9 11 4321-8765"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="domicilio">Domicilio</label>
+    <input
+      id="domicilio"
+      type="text"
+      formControlName="domicilio"
+      placeholder="Ej: Av. Corrientes 1234"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="fechaNacimiento">Fecha Nacimiento</label>
+    <p-datepicker
+      id="fechaNacimiento"
+      formControlName="fechaNacimiento"
+      showIcon
+      iconDisplay="input"
+      dateFormat="dd/mm/yy"
+      placeholder="Seleccione fecha de nacimiento"
+      appendTo="body"
+    />
+  </div>
+</form>

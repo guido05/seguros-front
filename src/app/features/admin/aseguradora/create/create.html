@@ -1,0 +1,41 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="flex flex-column gap-3">
+  <div class="flex flex-column gap-2">
+    <label for="nombre">Nombre</label>
+    <input
+      id="nombre"
+      type="text"
+      formControlName="nombre"
+      placeholder="Ej: La Segunda"
+      pInputText />
+  </div>
+  
+  <div class="flex flex-column gap-2">
+    <label for="contactoComercial">Contacto Comercial</label>
+    <input
+      id="contactoComercial"
+      type="text"
+      formControlName="contactoComercial"
+      placeholder="Ej: Juan Pérez"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="telefono">Teléfono</label>
+    <input
+      id="telefono"
+      type="text"
+      formControlName="telefono"
+      placeholder="Ej: +54 9 11 1234-5678"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="text"
+      formControlName="email"
+      placeholder="Ej: contacto@lasegunda.com"
+      pInputText />
+  </div>
+</form>

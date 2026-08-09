@@ -1,0 +1,89 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="flex flex-column gap-3">
+  <div class="form-grid">
+
+    <div class="flex flex-column gap-2">
+      <label for="polizaId">Póliza</label>
+      <p-select
+        id="polizaId"
+        [options]="polizas()"
+        formControlName="polizaId"
+        optionLabel="nroPoliza"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nroPoliza"
+        placeholder="Seleccione una póliza"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="tipoSiniestroId">Tipo de Siniestro</label>
+      <p-select
+        id="tipoSiniestroId"
+        [options]="tiposSiniestro()"
+        formControlName="tipoSiniestroId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione tipo de siniestro"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="estadoSiniestroId">Estado de Siniestro</label>
+      <p-select
+        id="estadoSiniestroId"
+        [options]="estadosSiniestro()"
+        formControlName="estadoSiniestroId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        placeholder="Seleccione un estado"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="nroExpediente">Nro. Expediente</label>
+      <input id="nroExpediente" type="text" formControlName="nroExpediente" pInputText placeholder="Ej: EXP-0001" />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="fechaDenuncia">Fecha de Denuncia</label>
+      <p-datepicker
+        id="fechaDenuncia"
+        formControlName="fechaDenuncia"
+        dateFormat="dd/mm/yy"
+        appendTo="body"
+        [showIcon]="true"
+        placeholder="dd/mm/aaaa"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="montoLiquidado">Monto Liquidado</label>
+      <p-inputnumber
+        id="montoLiquidado"
+        formControlName="montoLiquidado"
+        mode="currency"
+        currency="ARS"
+        locale="es-AR"
+        [minFractionDigits]="2"
+        placeholder="$ 0,00"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2 form-grid-full">
+      <label for="descripcion">Descripción</label>
+      <textarea
+        id="descripcion"
+        formControlName="descripcion"
+        pTextarea
+        rows="3"
+        placeholder="Describa el siniestro"
+      ></textarea>
+    </div>
+
+  </div>
+</form>

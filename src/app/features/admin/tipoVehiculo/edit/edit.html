@@ -1,0 +1,9 @@
+<p>edit works!</p>
+<form [formGroup]="form">
+  <div class="flex flex-column gap-2">
+    <input pInputText placeholder="Ej: Sedan / SUV / Moto" formControlName="nombre" />
+    @if (form.get('nombre')?.invalid && form.get('nombre')?.touched) {
+      <small class="p-error">El nombre es obligatorio</small>
+    }
+  </div>
+</form>

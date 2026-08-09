@@ -1,0 +1,36 @@
+<p-toast></p-toast>
+
+<p-card header="Siniestros">
+  <div class="flex justify-content-end">
+    <p-button icon="pi pi-plus" label="Nuevo Siniestro" (click)="isVisible()"></p-button>
+  </div>
+</p-card>
+
+<p-divider></p-divider>
+
+<app-generic-table
+  [data]="data()"
+  [columns]="columns"
+  (edit)="isVisibleEdit($event)"
+  (delete)="onDelete($event)">
+</app-generic-table>
+
+<p-dialog header="Crear Siniestro" [(visible)]="visible" [style]="{ width: '55rem' }" [modal]="true">
+  <span class="p-text-secondary block mb-3"></span>
+  <app-create (saved)="onCreated()"></app-create>
+  <div class="flex justify-content-end gap-2 pt-5">
+    <p-button label="Cancelar" severity="secondary" (click)="isVisible()" />
+    <p-button label="Guardar" (click)="save()" />
+  </div>
+</p-dialog>
+
+<p-dialog header="Editar Siniestro" [(visible)]="visibleEdit" [style]="{ width: '55rem' }" [modal]="true">
+  <span class="p-text-secondary block mb-3"></span>
+  @if (visibleEdit) {
+    <app-edit (saved)="onEdit()" [siniestro]="siniestroParaEditar"></app-edit>
+  }
+  <div class="flex justify-content-end gap-2 pt-5">
+    <p-button label="Cancelar" severity="secondary" (click)="isVisibleEdit(siniestroParaEditar)" />
+    <p-button label="Guardar" (click)="saveEdit()" />
+  </div>
+</p-dialog>

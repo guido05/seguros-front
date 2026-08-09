@@ -1,0 +1,174 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="flex flex-column gap-3">
+  <div class="form-grid">
+
+    <div class="flex flex-column gap-2">
+      <label for="clienteId">Cliente</label>
+      <p-select
+        id="clienteId"
+        [options]="clientes()"
+        formControlName="clienteId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione un cliente"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="vehiculoId">Vehículo</label>
+      <p-select
+        id="vehiculoId"
+        [options]="vehiculos()"
+        formControlName="vehiculoId"
+        optionLabel="patente"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="patente"
+        placeholder="Seleccione un vehículo"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="aseguradoraId">Aseguradora</label>
+      <p-select
+        id="aseguradoraId"
+        [options]="aseguradoras()"
+        formControlName="aseguradoraId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione una aseguradora"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="tipoPolizaId">Tipo de Póliza</label>
+      <p-select
+        id="tipoPolizaId"
+        [options]="tiposPoliza()"
+        formControlName="tipoPolizaId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione tipo de póliza"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="tipoCoberturaId">Tipo de Cobertura</label>
+      <p-select
+        id="tipoCoberturaId"
+        [options]="tiposCobertura()"
+        formControlName="tipoCoberturaId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione tipo de cobertura"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="estadoPolizaId">Estado de Póliza</label>
+      <p-select
+        id="estadoPolizaId"
+        [options]="estadosPoliza()"
+        formControlName="estadoPolizaId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        placeholder="Seleccione un estado"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="nroPoliza">Nro. Póliza</label>
+      <input id="nroPoliza" type="text" formControlName="nroPoliza" pInputText placeholder="Ej: POL-0001" />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="prima">Prima</label>
+      <p-inputnumber
+        id="prima"
+        formControlName="prima"
+        mode="currency"
+        currency="ARS"
+        locale="es-AR"
+        [minFractionDigits]="2"
+        placeholder="$ 0,00"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="sumaAsegurada">Suma Asegurada</label>
+      <p-inputnumber
+        id="sumaAsegurada"
+        formControlName="sumaAsegurada"
+        mode="currency"
+        currency="ARS"
+        locale="es-AR"
+        [minFractionDigits]="2"
+        placeholder="$ 0,00"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="franquicia">Franquicia</label>
+      <p-inputnumber
+        id="franquicia"
+        formControlName="franquicia"
+        mode="currency"
+        currency="ARS"
+        locale="es-AR"
+        [minFractionDigits]="2"
+        placeholder="$ 0,00"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="comisionAgente">Comisión Agente (%)</label>
+      <p-inputnumber
+        id="comisionAgente"
+        formControlName="comisionAgente"
+        [min]="0"
+        [max]="100"
+        suffix="%"
+        [minFractionDigits]="2"
+        placeholder="0.00%"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="vigenciaDesde">Vigencia Desde</label>
+      <p-datepicker
+        id="vigenciaDesde"
+        formControlName="vigenciaDesde"
+        dateFormat="dd/mm/yy"
+        appendTo="body"
+        [showIcon]="true"
+        placeholder="dd/mm/aaaa"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="vigenciaHasta">Vigencia Hasta</label>
+      <p-datepicker
+        id="vigenciaHasta"
+        formControlName="vigenciaHasta"
+        dateFormat="dd/mm/yy"
+        appendTo="body"
+        [showIcon]="true"
+        placeholder="dd/mm/aaaa"
+      />
+    </div>
+
+  </div>
+</form>

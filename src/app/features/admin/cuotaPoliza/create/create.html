@@ -1,0 +1,69 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="flex flex-column gap-3">
+  <div class="flex flex-column gap-2">
+    <label for="polizaId">Poliza</label>
+    <p-select
+      id="polizaId"
+      formControlName="polizaId"
+      [options]="polizas"
+      optionLabel="nroPoliza"
+      optionValue="id"
+      placeholder="Seleccione una póliza"
+      appendTo="body" />
+  </div>
+  
+  <div class="flex flex-column gap-2">
+    <label for="estadoCuotaId">Estado Cuota</label>
+    <p-select
+      id="estadoCuotaId"
+      formControlName="estadoCuotaId"
+      [options]="estadoCuotas"
+      optionLabel="nombre"
+      optionValue="id"
+      placeholder="Seleccione un estado"
+      appendTo="body" />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="nroCuota">Nro Cuota</label>
+    <input
+      id="nroCuota"
+      type="number"
+      formControlName="nroCuota"
+      placeholder="Ej: 1"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="monto">Monto</label>
+    <input
+      id="monto"
+      type="number"
+      formControlName="monto"
+      placeholder="Ej: 15000"
+      pInputText />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="fechaVencimiento">Fecha Vencimiento</label>
+    <p-datepicker
+      id="fechaVencimiento"
+      formControlName="fechaVencimiento"
+      iconDisplay="input"
+      dateFormat="dd/mm/yy"
+      placeholder="Seleccione fecha de vencimiento"
+      appendTo="body"
+    />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="fechaPago">Fecha Pago</label>
+    <p-datepicker
+      id="fechaPago"
+      formControlName="fechaPago"
+      iconDisplay="input"
+      dateFormat="dd/mm/yy"
+      placeholder="Seleccione fecha de pago"
+      appendTo="body"
+    />
+  </div>
+</form>

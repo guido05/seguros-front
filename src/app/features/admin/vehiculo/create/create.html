@@ -1,0 +1,98 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="flex flex-column gap-3">
+  <div class="form-grid">
+    <div class="flex flex-column gap-2">
+      <label for="clienteId">Cliente</label>
+      <p-select
+        id="clienteId"
+        [options]="clientes()"
+        formControlName="clienteId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione un cliente"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="marcaId">Marca</label>
+      <p-select
+        id="marcaId"
+        [options]="marcas()"
+        formControlName="marcaId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione una marca"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="modeloId">Modelo</label>
+      <p-select
+        id="modeloId"
+        [options]="modelos()"
+        formControlName="modeloId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione un modelo"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="tipoVehiculoId">Tipo de Vehículo</label>
+      <p-select
+        id="tipoVehiculoId"
+        [options]="tipoVehiculos()"
+        formControlName="tipoVehiculoId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        [filter]="true"
+        filterBy="nombre"
+        placeholder="Seleccione un tipo de vehículo"
+      />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="anio">Año</label>
+      <input id="anio" type="number" formControlName="anio" placeholder="Ej: 2024" pInputText />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="version">Versión</label>
+      <input id="version" type="text" formControlName="version" placeholder="Ej: 1.8 XEI CVT" pInputText />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="patente">Patente</label>
+      <input id="patente" type="text" formControlName="patente" placeholder="Ej: AB123CD" pInputText />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="color">Color</label>
+      <input id="color" type="text" formControlName="color" placeholder="Ej: Gris Plata" pInputText />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="nroChasis">Nro. Chasis</label>
+      <input id="nroChasis" type="text" formControlName="nroChasis" placeholder="Ej: 8AFZZZ377VT012345" pInputText />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="nroMotor">Nro. Motor</label>
+      <input id="nroMotor" type="text" formControlName="nroMotor" placeholder="Ej: 1ZZ1234567" pInputText />
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label for="valorAsegurado">Valor Asegurado</label>
+      <input id="valorAsegurado" type="number" formControlName="valorAsegurado" placeholder="Ej: 15000000" pInputText />
+    </div>
+  </div>
+</form>

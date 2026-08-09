@@ -1,0 +1,36 @@
+<p-toast></p-toast>
+
+<p-card header="Clientes">
+  <div class="flex justify-content-end">
+    <p-button icon="pi pi-plus" label="Nuevo cliente" (click)="isVisible()"></p-button>
+  </div>
+</p-card>
+
+<p-divider></p-divider>
+
+<app-generic-table
+  [data]="data()"
+  [columns]="columns"
+  (edit)="isVisibleEdit($event)"
+  (delete)="onDelete($event)">
+</app-generic-table>
+
+<p-dialog header="Crear cliente" [(visible)]="visible" [style]="{ width: '35rem' }" [modal]="true">
+  <span class="p-text-secondary block mb-3"></span>
+    <app-create (saved)="onCreated()"></app-create>
+  <div class="flex justify-content-end gap-2 pt-5">
+    <p-button label="Cancelar" severity="secondary" (click)="isVisible()" />
+    <p-button label="Guardar" (click)="save()" />
+  </div>
+</p-dialog>
+
+<p-dialog header="Editar cliente" [(visible)]="visibleEdit" [style]="{ width: '35rem' }" [modal]="true">
+  <span class="p-text-secondary block mb-3"></span>
+  @if (visibleEdit) {
+    <app-edit (saved)="onEdit()" [cliente]="clienteParaEditar"></app-edit>
+  }
+  <div class="flex justify-content-end gap-2 pt-5">
+    <p-button label="Cancelar" severity="secondary" (click)="isVisibleEdit(clienteParaEditar)" />
+    <p-button label="Guardar" (click)="saveEdit()" />
+  </div>
+</p-dialog>

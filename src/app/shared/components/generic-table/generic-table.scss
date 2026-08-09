@@ -1,0 +1,93 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// Styling wrapper card
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--p-content-background, #ffffff);
+  border: 1px solid var(--p-content-border-color, rgba(0, 0, 0, 0.08)) !important;
+  
+  &:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04) !important;
+  }
+}
+
+// Style global search fields
+p-iconfield {
+  position: relative;
+  display: inline-block;
+
+  p-inputicon {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    transform: translateY(-50%);
+    color: var(--p-text-muted-color, #6c757d);
+    pointer-events: none;
+    font-size: 0.9rem;
+  }
+
+  input[pInputText] {
+    padding-left: 2.25rem !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-color: var(--p-content-border-color, #dee2e6);
+    background-color: var(--p-content-background, #fff);
+    
+    &:focus {
+      border-color: var(--p-primary-color, #3b82f6) !important;
+      box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.15) !important;
+      outline: none;
+    }
+  }
+}
+
+// Table row transitions
+tr {
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background-color: var(--p-table-row-hover-background, rgba(59, 130, 246, 0.02)) !important;
+  }
+}
+
+// Header styling
+th {
+  background-color: var(--p-table-header-background, #f8f9fa) !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--p-text-color, #495057) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--p-content-border-color, #e9ecef) !important;
+}
+
+// Table body cell styling
+td {
+  font-size: 0.9rem;
+  color: var(--p-text-color, #333333);
+  border-bottom: 1px solid var(--p-content-border-color, #f1f3f5) !important;
+}
+
+// Buttons animations inside table
+.p-button-text {
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  
+  &:hover {
+    transform: scale(1.1);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// Badges
+.badge {
+  padding: 0.4em 0.8em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 6px;
+}

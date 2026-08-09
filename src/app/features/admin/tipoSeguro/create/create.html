@@ -1,0 +1,33 @@
+<form [formGroup]="form" class="flex flex-column gap-3">
+  <div class="flex flex-column gap-2">
+    <label for="tipoVehiculoId">Tipo de Vehículo</label>
+    @if (tipoVehiculos.length > 0) {
+      <p-select
+        [options]="tipoVehiculos"
+        formControlName="tipoVehiculoId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        placeholder="Seleccione un tipo de vehículo"
+      ></p-select>
+    } @else {
+      <p>No hay vehículos registrados</p>
+    }
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="tipoCoberturaId">Tipo de Cobertura</label>
+    @if (tipoCoberturas.length > 0) {
+      <p-select
+        [options]="tipoCoberturas"
+        formControlName="tipoCoberturaId"
+        optionLabel="nombre"
+        optionValue="id"
+        appendTo="body"
+        placeholder="Seleccione un tipo de cobertura"
+      ></p-select>
+    } @else {
+      <p>No hay coberturas registradas</p>
+    }
+  </div>
+</form>

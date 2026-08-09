@@ -1,0 +1,132 @@
+<div class="horizontal-layout" [class.mobile-menu-open]="mobileMenuOpen()">
+  @if (mobileMenuOpen()) {
+    <div class="menu-overlay d-lg-none" (click)="closeMobileMenu()"></div>
+  }
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="pi pi-bolt"></i>
+        </div>
+        <div class="brand-text">
+          <h1>Seguros Front</h1>
+          <p>Panel de administración</p>
+        </div>
+      </div>
+
+      <nav class="horizontal-nav d-none d-lg-flex">
+        @for (item of menuItems; track item.label) {
+          @if (!item.children?.length) {
+            <a
+              class="menu-link"
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              <i [class]="item.icon"></i>
+              <span>{{ item.label }}</span>
+            </a>
+          } @else {
+            <div class="menu-group">
+              <button
+                type="button"
+                class="menu-link menu-toggle"
+                (click)="toggleDropdown(item.label)"
+              >
+                <i [class]="item.icon"></i>
+                <span>{{ item.label }}</span>
+                <i
+                  class="pi submenu-arrow"
+                  [class.pi-chevron-down]="!isDropdownOpen(item.label)"
+                  [class.pi-chevron-up]="isDropdownOpen(item.label)"
+                ></i>
+              </button>
+
+              @if (isDropdownOpen(item.label)) {
+                <div class="dropdown">
+                  @for (child of item.children; track child.label) {
+                    <a
+                      class="dropdown-link"
+                      [routerLink]="child.route"
+                      routerLinkActive="active"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      (click)="openDropdown.set(null)"
+                    >
+                      <i [class]="child.icon"></i>
+                      <span>{{ child.label }}</span>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          }
+        }
+      </nav>
+
+      <button
+        pButton
+        type="button"
+        icon="pi pi-bars"
+        class="p-button-text p-button-rounded d-inline-flex d-lg-none"
+        (click)="toggleMobileMenu()"
+      ></button>
+    </div>
+
+    <nav class="mobile-nav d-lg-none">
+      @for (item of menuItems; track item.label) {
+        @if (!item.children?.length) {
+          <a
+            class="menu-link"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMobileMenu()"
+          >
+            <i [class]="item.icon"></i>
+            <span>{{ item.label }}</span>
+          </a>
+        } @else {
+          <div class="menu-group">
+            <button
+              type="button"
+              class="menu-link menu-toggle"
+              (click)="toggleDropdown(item.label)"
+            >
+              <i [class]="item.icon"></i>
+              <span>{{ item.label }}</span>
+              <i
+                class="pi submenu-arrow"
+                [class.pi-chevron-down]="!isDropdownOpen(item.label)"
+                [class.pi-chevron-up]="isDropdownOpen(item.label)"
+              ></i>
+            </button>
+
+            @if (isDropdownOpen(item.label)) {
+              <div class="submenu">
+                @for (child of item.children; track child.label) {
+                  <a
+                    class="submenu-link"
+                    [routerLink]="child.route"
+                    routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    (click)="closeMobileMenu()"
+                  >
+                    <i [class]="child.icon"></i>
+                    <span>{{ child.label }}</span>
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+    </nav>
+  </header>
+
+  <main class="content">
+    <div class="content-inner">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
